@@ -327,6 +327,147 @@ elif choix == "4":
 
 else:
     print("Choix invalide.")
+
+# --- MENU ADHÉRENT ---
+print("=== MENU ADHÉRENT ===")
+print("1. Afficher les adhérents")
+print("2. Ajouter un adhérent")
+print("3. Modifier un adhérent")
+print("4. Supprimer un adhérent")
+
+choix = input("Ton choix (1, 2, 3 ou 4) : ")
+
+if choix == "1":
+    # Afficher les adherent
+    cursor.execute("SELECT * FROM Adherent")
+    adherents = cursor.fetchall()
+    for adh in adherents:
+        print(adh)
+elif choix == "2":
+    # Ajouter des adherent
+    nom = input("Nom : ")
+    prenom = input("Prénom : ")
+    date_naissance = input("Date de naissance (AAAA-MM-JJ) : ")
+    email = input("Email : ")
+    motdepasse = input("Mot de passe : ")
+    statut = input("Statut ('etudiant', 'professeur' ou 'externe') : ")
+
+    if date_naissance == "":
+        date_naissance = None
+
+    cursor.execute(
+        "INSERT INTO Adherent (nom, prenom, date_naissance, email, motdepasse, statut) VALUES (%s, %s, %s, %s, %s, %s)",
+        (nom, prenom, date_naissance, email, motdepasse, statut)
+    )
+    connexion.commit()
+    print("Adhérent ajouté !")
+elif choix == "3":
+    # Modifier une adherent
+    id_adh = input("ID de l'adhérent à modifier : ")
+    new_nom = input("Nouveau nom  : ")
+    new_prenom = input("Nouveau prénom : ")
+    new_date = input("Nouvelle date de naissance (AAAA-MM-JJ,) : ")
+    new_email = input("Nouvel email  : ")
+    new_mdp = input("Nouveau mot de passe : ")
+    new_statut = input("Nouveau statut ('etudiant', 'professeur' ou 'externe', Entrée pour ne pas changer) : ")
+
+    if new_nom != "":
+        cursor.execute("UPDATE Adherent SET nom = %s WHERE id = %s", (new_nom, id_adh))
+    if new_prenom != "":
+        cursor.execute("UPDATE Adherent SET prenom = %s WHERE id = %s", (new_prenom, id_adh))
+    if new_date != "":
+        cursor.execute("UPDATE Adherent SET date_naissance = %s WHERE id = %s", (new_date, id_adh))
+    if new_email != "":
+        cursor.execute("UPDATE Adherent SET email = %s WHERE id = %s", (new_email, id_adh))
+    if new_mdp != "":
+        cursor.execute("UPDATE Adherent SET motdepasse = %s WHERE id = %s", (new_mdp, id_adh))
+    if new_statut != "":
+        cursor.execute("UPDATE Adherent SET statut = %s WHERE id = %s", (new_statut, id_adh))
+
+    connexion.commit()
+    print("Adhérent modifié !")
+elif choix == "4":
+    # Supprimer un adherent 
+    id_adh = input("ID de l'adhérent à supprimer : ")
+    cursor.execute("DELETE FROM Adherent WHERE id = %s", (id_adh,))
+    connexion.commit()
+    print("Adhérent supprimé !")
+
+
+# --- MENU DEMANDE D'INSCRIPTION ---
+print("=== MENU DEMANDE D'INSCRIPTION ===")
+print("1. Afficher les demandes d'inscription")
+print("2. Ajouter une demande d'inscription")
+print("3. Modifier une demande d'inscription")
+print("4. Supprimer une demande d'inscription")
+
+choix = input("Ton choix (1, 2, 3 ou 4) : ")
+
+if choix == "1":
+    # Afficher les demandes d'inscription
+    cursor.execute("SELECT * FROM demande_inscription")
+    demandes = cursor.fetchall()
+    for dem in demandes:
+        print(dem)
+elif choix == "2":
+    # Ajouter une demande d'incription
+    nom = input("Nom : ")
+    prenom = input("Prénom : ")
+    date_naissance = input("Date de naissance (AAAA-MM-JJ) : ")
+    email = input("Email : ")
+    motdepasse = input("Mot de passe : ")
+    type_adherent = input("Type ('etudiant', 'professeur' ou 'externe') : ")
+    id_admin = input("ID de l'admin (Entrée si pas encore traitée) : ")
+
+    if date_naissance == "":
+        date_naissance = None
+    if id_admin == "":
+        id_admin = None
+
+    cursor.execute(
+        "INSERT INTO demande_inscription (nom, prenom, date_naissance, email, motdepasse, type_adherent, id_admin) VALUES (%s, %s, %s, %s, %s, %s, %s)",
+        (nom, prenom, date_naissance, email, motdepasse, type_adherent, id_admin)
+    )
+    connexion.commit()
+    print("Demande d'inscription ajoutée !")
+elif choix == "3":
+    # Modifier une demande d'inscription
+    id_dem = input("ID de la demande à modifier : ")
+    new_nom = input("Nouveau nom : ")
+    new_prenom = input("Nouveau prénom : ")
+    new_date = input("Nouvelle date de naissance (AAAA-MM-JJ) : ")
+    new_email = input("Nouvel email  : ")
+    new_mdp = input("Nouveau mot de passe  : ")
+    new_type = input("Nouveau type ('etudiant', 'professeur' ou 'externe') : ")
+    new_statut = input("Nouveau statut ('Accepte', 'Refuse' ou 'En attente' ) : ")
+    new_admin = input("Nouvel ID admin : ")
+
+    if new_nom != "":
+        cursor.execute("UPDATE demande_inscription SET nom = %s WHERE id = %s", (new_nom, id_dem))
+    if new_prenom != "":
+        cursor.execute("UPDATE demande_inscription SET prenom = %s WHERE id = %s", (new_prenom, id_dem))
+    if new_date != "":
+        cursor.execute("UPDATE demande_inscription SET date_naissance = %s WHERE id = %s", (new_date, id_dem))
+    if new_email != "":
+        cursor.execute("UPDATE demande_inscription SET email = %s WHERE id = %s", (new_email, id_dem))
+    if new_mdp != "":
+        cursor.execute("UPDATE demande_inscription SET motdepasse = %s WHERE id = %s", (new_mdp, id_dem))
+    if new_type != "":
+        cursor.execute("UPDATE demande_inscription SET type_adherent = %s WHERE id = %s", (new_type, id_dem))
+    if new_statut != "":
+        cursor.execute("UPDATE demande_inscription SET statut = %s WHERE id = %s", (new_statut, id_dem))
+    if new_admin != "":
+        cursor.execute("UPDATE demande_inscription SET id_admin = %s WHERE id = %s", (new_admin, id_dem))
+
+    connexion.commit()
+    print("Demande d'inscription modifiée !")
+elif choix == "4":
+    # Supprimer une demande 
+    id_dem = input("ID de la demande à supprimer : ")
+    cursor.execute("DELETE FROM demande_inscription WHERE id = %s", (id_dem,))
+    connexion.commit()
+    print("Demande d'inscription supprimée !")
+
 cursor.close() # qui ferme l'outil qui renvoie les requetes 
 connexion.close() # qui ferme la connexion avec mysql 
 
