@@ -14,7 +14,7 @@ except mysql.connector.Error as erreur:
     print("Erreur de connexion :", erreur)
 
     # ----------------- Affichage du menu ----------------------
-print("=== Gestion de livres ===")
+print("========= Gestion de livres ===========")
 print("1. Afficher les livres")
 print("2. Ajouter un livre")
 print("3. Modifier un livre")
@@ -69,6 +69,41 @@ elif choix =="4":
     print("Livre supprime !")
 else:
     print("Choix invalide.")
+
+
+# ---------------- MENU CATEGORIE ------------------
+print("============= MENU CATEGORIE =============")
+print("1. Afficher les categories")
+print("2. Ajouter une categorie")
+print("3. Modifier une categorie")
+print("4. Supprimer une categorie")
+
+choix = input("Ton choix (1, 2, 3 ou 4) : ")
+
+if choix == "1":
+    cursor.execute("SELECT * FROM categorie")
+    categories = cursor.fetchall()
+    for cat in categories:
+        print(cat)
+
+elif choix == "2":
+    titre = input("Titre de la catégorie : ")
+    cursor.execute("INSERT INTO categorie (titre) VALUES (%s)", (titre,))
+    connexion.commit()
+    print("Catégorie ajoutée !")
+
+elif choix == "3":
+    id_cat = input("ID de la catégorie à modifier : ")
+    nouveau_titre = input("Nouveau titre : ")
+    cursor.execute("UPDATE categorie SET titre = %s WHERE id = %s", (nouveau_titre, id_cat))
+    connexion.commit()
+    print("Catégorie modifiée !")
+
+elif choix == "4":
+    id_cat = input("ID de la catégorie à supprimer : ")
+    cursor.execute("DELETE FROM categorie WHERE id = %s", (id_cat,))
+    connexion.commit()
+    print("Catégorie supprimée !")
 cursor.close() # qui ferme l'outil qui renvoie les requetes 
 connexion.close() # qui ferme la connexion avec mysql 
 
