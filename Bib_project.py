@@ -158,6 +158,54 @@ elif choix == "4":
     cursor.execute("DELETE FROM Emprunt WHERE id = %s", (id_emprunt,))
     connexion.commit()
     print("Emprunt supprimé !")
+
+# --- MENU RÉSERVATION ---
+print("=== MENU RÉSERVATION ===")
+print("1. Afficher les réservations")
+print("2. Ajouter une réservation")
+print("3. Modifier une réservation")
+print("4. Supprimer une réservation")
+
+choix = input("Ton choix (1, 2, 3 ou 4) : ")
+
+if choix == "1":
+    cursor.execute("SELECT * FROM Reservation")
+    reservations = cursor.fetchall()
+    for res in reservations:
+        print(res)
+
+elif choix == "2":
+    date_reservation = input("Date de reservation (AAAA-MM-JJ) : ")
+    id_adherent = input("ID de l'adherent : ")
+    id_livre = input("ID du livre : ")
+    cursor.execute(
+        "INSERT INTO Reservation (date_reservation, id_adherent, id_livre) VALUES (%s, %s, %s)",
+        (date_reservation, id_adherent, id_livre)
+    )
+    connexion.commit()
+    print("Reservation ajoutée !")
+
+elif choix == "3":
+    id_res = input("ID de la reservation a modifier : ")
+    new_date = input("Nouvelle date (AAAA-MM-JJ) : ")
+    new_adherent = input("Nouvel ID adherent : ")
+    new_livre = input("Nouvel ID livre : ")
+
+    if new_date != "":
+        cursor.execute("UPDATE Reservation SET date_reservation = %s WHERE id = %s", (new_date, id_res))
+    if new_adherent != "":
+        cursor.execute("UPDATE Reservation SET id_adherent = %s WHERE id = %s", (new_adherent, id_res))
+    if new_livre != "":
+        cursor.execute("UPDATE Reservation SET id_livre = %s WHERE id = %s", (new_livre, id_res))
+
+    connexion.commit()
+    print("Reservation modifiée !")
+
+elif choix == "4":
+    id_res = input("ID de la reservation a supprimer : ")
+    cursor.execute("DELETE FROM Reservation WHERE id = %s", (id_res,))
+    connexion.commit()
+    print("Réservation supprimée !")
 cursor.close() # qui ferme l'outil qui renvoie les requetes 
 connexion.close() # qui ferme la connexion avec mysql 
 
