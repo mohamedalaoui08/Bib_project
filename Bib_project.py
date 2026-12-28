@@ -104,6 +104,8 @@ elif choix == "4":
     cursor.execute("DELETE FROM categorie WHERE id = %s", (id_cat,))
     connexion.commit()
     print("Catégorie supprimée !")
+else:
+    print("Choix invalide.")
 
 
 # --- MENU EMPRUNT ---
@@ -158,6 +160,8 @@ elif choix == "4":
     cursor.execute("DELETE FROM Emprunt WHERE id = %s", (id_emprunt,))
     connexion.commit()
     print("Emprunt supprimé !")
+else:
+    print("Choix invalide.")
 
 # --- MENU RÉSERVATION ---
 print("=== MENU RÉSERVATION ===")
@@ -206,6 +210,57 @@ elif choix == "4":
     cursor.execute("DELETE FROM Reservation WHERE id = %s", (id_res,))
     connexion.commit()
     print("Réservation supprimée !")
+else:
+    print("Choix invalide.")
+# --- MENU PÉNALITÉ ---
+print("=== MENU PÉNALITÉ ===")
+print("1. Afficher les pénalités")
+print("2. Ajouter une pénalité")
+print("3. Modifier une pénalité")
+print("4. Supprimer une pénalité")
+
+choix = input("Ton choix (1, 2, 3 ou 4) : ")
+
+if choix == "1":
+    # Afficher une penalite
+    cursor.execute("SELECT * FROM Penalite")
+    penalites = cursor.fetchall()
+    for pen in penalites:
+        print(pen)
+elif choix == "2":
+    # Ajouter une penalite
+    montant = input("Montant de la pénalité  : ")
+    id_emprunt = input("ID de l'emprunt : ")
+    cursor.execute(
+        "INSERT INTO Penalite (montant, id_emprunt) VALUES (%s, %s)",
+        (montant, id_emprunt)
+    )
+    connexion.commit()
+    print("Pénalité ajoutée !")
+elif choix == "3":
+    # Modifier une penalite
+    id_pen = input("ID de la pénalité à modifier : ")
+    new_montant = input("Nouveau montant : ")
+    new_statut = input("Nouveau statut ('Payee' ou 'En attente') : ")
+    new_emprunt = input("Nouvel ID emprunt  : ")
+
+    if new_montant != "":
+        cursor.execute("UPDATE Penalite SET montant = %s WHERE id = %s", (new_montant, id_pen))
+    if new_statut != "":
+        cursor.execute("UPDATE Penalite SET statut = %s WHERE id = %s", (new_statut, id_pen))
+    if new_emprunt != "":
+        cursor.execute("UPDATE Penalite SET id_emprunt = %s WHERE id = %s", (new_emprunt, id_pen))
+
+    connexion.commit()
+    print("Pénalité modifiée !")
+elif choix == "4":
+    # Supprimer une penalite
+    id_pen = input("ID de la penalite a supprimer : ")
+    cursor.execute("DELETE FROM Penalite WHERE id = %s", (id_pen,))
+    connexion.commit()
+    print("Pénalité supprimée !")
+else:
+    print("Choix invalide.")
 cursor.close() # qui ferme l'outil qui renvoie les requetes 
 connexion.close() # qui ferme la connexion avec mysql 
 
