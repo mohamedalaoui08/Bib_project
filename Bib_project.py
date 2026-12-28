@@ -72,7 +72,7 @@ else:
 
 
 # ---------------- MENU CATEGORIE ------------------
-print("============= MENU CATEGORIE =============")
+print("============= MENU CATEGORIE ==============")
 print("1. Afficher les categories")
 print("2. Ajouter une categorie")
 print("3. Modifier une categorie")
@@ -104,6 +104,60 @@ elif choix == "4":
     cursor.execute("DELETE FROM categorie WHERE id = %s", (id_cat,))
     connexion.commit()
     print("Catégorie supprimée !")
+
+
+# --- MENU EMPRUNT ---
+print("=== MENU EMPRUNT ===")
+print("1. Afficher les emprunts")
+print("2. Ajouter un emprunt")
+print("3. Modifier un emprunt")
+print("4. Supprimer un emprunt")
+
+choix = input("Ton choix (1, 2, 3 ou 4) : ")
+
+if choix == "1":
+
+    cursor.execute("SELECT * FROM Emprunt")
+    emprunts = cursor.fetchall()
+    for emp in emprunts:
+        print(emp)
+
+elif choix == "2":
+   
+    date_debut = input("Date de début (AAAA-MM-JJ) : ")
+    date_fin = input("Date de fin (AAAA-MM-JJ) : ")
+    id_adherent = input("ID de l'adherent : ")
+    id_livre = input("ID du livre : ")
+    cursor.execute(
+        "INSERT INTO Emprunt (date_debut, date_fin, id_adherent, id_livre) VALUES (%s, %s, %s, %s)",
+        (date_debut, date_fin, id_adherent, id_livre)
+    )
+    connexion.commit()
+    print("Emprunt ajouté !")
+
+elif choix == "3":
+    id_emprunt = input("ID de l'emprunt à modifier : ")
+    new_debut = input("Nouvelle date de début (AAAA-MM-JJ: ")
+    new_fin = input("Nouvelle date de fin (AAAA-MM-JJ, ")
+    new_adherent = input("Nouvel ID adhérent  : ")
+    new_livre = input("Nouvel ID livre : ")
+
+    if new_debut != "":
+        cursor.execute("UPDATE Emprunt SET date_debut = %s WHERE id = %s", (new_debut, id_emprunt))
+    if new_fin != "":
+        cursor.execute("UPDATE Emprunt SET date_fin = %s WHERE id = %s", (new_fin, id_emprunt))
+    if new_adherent != "":
+        cursor.execute("UPDATE Emprunt SET id_adherent = %s WHERE id = %s", (new_adherent, id_emprunt))
+    if new_livre != "":
+        cursor.execute("UPDATE Emprunt SET id_livre = %s WHERE id = %s", (new_livre, id_emprunt))
+
+    connexion.commit()
+    print("Emprunt modifié !")
+elif choix == "4":
+    id_emprunt = input("ID de l'emprunt à supprimer : ")
+    cursor.execute("DELETE FROM Emprunt WHERE id = %s", (id_emprunt,))
+    connexion.commit()
+    print("Emprunt supprimé !")
 cursor.close() # qui ferme l'outil qui renvoie les requetes 
 connexion.close() # qui ferme la connexion avec mysql 
 
