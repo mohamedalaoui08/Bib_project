@@ -40,6 +40,11 @@ create table Emprunt(
 		FOREIGN KEY (id_adherent) REFERENCES Adherent(id) ON DELETE SET NULL,
 		FOREIGN KEY (id_livre) REFERENCES Livre(id) ON DELETE CASCADE
         );
+
+ ALTER TABLE Emprunt
+ADD statut ENUM('En cours', 'Rendu')
+NOT NULL DEFAULT 'En cours';
+
 create table livre(
 		id integer primary key auto_increment,
         titre varchar(50) not null , 
