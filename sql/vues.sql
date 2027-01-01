@@ -39,3 +39,41 @@ FROM Penalite
 JOIN Emprunt ON Penalite.id_emprunt = Emprunt.id
 JOIN Adherent ON Emprunt.id_adherent = Adherent.id;
 SELECT * FROM vue_penalites;
+
+#Vue contenant les informations des emprunts
+CREATE OR REPLACE VIEW vue_emprunts AS
+SELECT Emprunt.id,
+       Adherent.nom,
+       Adherent.prenom,
+       Livre.titre,
+       Emprunt.date_debut,
+       Emprunt.date_fin,
+       Emprunt.id_adherent,
+       Emprunt.statut
+FROM Emprunt
+JOIN Adherent ON Emprunt.id_adherent = Adherent.id
+JOIN Livre ON Emprunt.id_livre = Livre.id;
+
+#Vue contenant les informations des reservations
+CREATE OR REPLACE VIEW vue_reservations AS
+SELECT Reservation.id,
+       Adherent.nom,
+       Adherent.prenom,
+       Livre.titre,
+       Reservation.date_reservation,
+       Reservation.id_adherent
+FROM Reservation
+JOIN Adherent ON Reservation.id_adherent = Adherent.id
+JOIN Livre ON Reservation.id_livre = Livre.id;
+
+#Modifie la vue penalite
+CREATE OR REPLACE VIEW vue_penalites AS
+SELECT Penalite.id,
+       Adherent.nom,
+       Adherent.prenom,
+       Penalite.montant,
+       Penalite.statut,
+       Emprunt.id_adherent
+FROM Penalite
+JOIN Emprunt ON Penalite.id_emprunt = Emprunt.id
+JOIN Adherent ON Emprunt.id_adherent = Adherent.id;
